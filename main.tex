@@ -4,7 +4,7 @@
 \usepackage{amssymb,amsmath}
 \usepackage[utf8]{inputenc}
 \usepackage{mathrsfs}
-
+\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[subsection]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -26,16 +26,14 @@
 
 \section{Probability theory}
 
-Probability theory studies randomness in a rigorous mathematical fashion. The
-following notions are the key concepts in probability theory:
+Probability theory studies randomness through mathematical models. The key
+concepts in these notes are:
 \begin{itemize}
-    \item Probability space $\Omega$ --- describes possible outcomes we can
-          expect while studying a random phenomena;
-    \item Probability measure --- describes how probable a specific 
-          random outcome;
-    \item Random variable --- a quantity whose value is random;
-    \item Distribution function --- a function that describes how probable a
-          specific value is for a given random variable
+    \item Sample space $\Omega$ --- the set of possible outcomes;
+    \item Probability measure --- assigns a probability to each event;
+    \item Random variable --- a numerical function of the outcome;
+    \item Distribution function --- gives the probability that a random
+          variable does not exceed a given value;
     \item Expected value --- an average value of a random variable;
     \item Variance --- a quantity describing volatility of a random variable.
 \end{itemize}
@@ -48,33 +46,31 @@ following notions are the key concepts in probability theory:
 We shall discuss all these notions, give definitions and list their properties.
 
 \begin{definition}
-    Probablity space is a triple $(\Omega,\mathcal{F}, \mathbb{P})$, where
+    A probability space is a triple $(\Omega,\mathcal{F}, \mathbb{P})$, where
 
     \begin{itemize}
-        \item $\Omega$ is a set of all elementary events;
-        \item $\mathcal{F}\subset 2^\Omega$ is a family of set representing events 
-              we are interested in;
-        \item $\mathbb{P}$ is a probablity measure 
+        \item $\Omega$ is the set of outcomes;
+        \item $\mathcal{F}\subset 2^\Omega$ is a family of subsets representing
+              the events we are interested in;
+        \item $\mathbb{P}$ is a probability measure
               $\mathbb{P}:\mathcal{F}\to [0,1]$.
     \end{itemize}
-    The family $\mathcal{F}$ has the follwing properties
+    The family $\mathcal{F}$ has the following properties:
     \begin{itemize}
-        \item $\varnothing\in\mathcal{F}$, that is we always can speak of the 
-              event that defenitely will not happen; 
-        \item if $A\in\mathcal{F}$, then $\Omega\setminus A\in\mathcal{F}$, that
-              is if an event $A$ happens, then we can reason about the opposite
-              event, that $A$ didn't happen;
-        \item if ${(A_n)}_{n=1}^\infty\subset\mathcal{F}$, then 
-              $\bigcup_{i=1}^\infty A_n\in\mathcal{F}$, that is if we have an 
-              infinite sequence of events ${(A_n)}_{n=1}^\infty$ we can speak of 
-              the event that at least one event $A_n$ happened.   
+        \item $\varnothing\in\mathcal{F}$: the impossible event is measurable;
+        \item if $A\in\mathcal{F}$, then $\Omega\setminus A\in\mathcal{F}$:
+              the event that $A$ does not happen is measurable;
+        \item if ${\left(A_n\right)}_{n=1}^\infty\subset\mathcal{F}$, then
+              $\bigcup_{n=1}^\infty A_n\in\mathcal{F}$: the event that at
+              least one $A_n$ happens is measurable.
     \end{itemize}
+    Such a family is called a $\sigma$-algebra.
 
-    The function $\mathbb{P}$ must satisfy equations
+    The function $\mathbb{P}$ must satisfy:
     \begin{itemize}
-        \item $\mathbb{P}(\Omega)=1$
-        \item for any family ${(A_n)}_{n=1}^\infty\subset\mathcal{F}$ such that 
-              $A_n\cap A_m=\varnothing$ for $n\neq m$ holds
+        \item $\mathbb{P}(\Omega)=1$;
+        \item for any family ${\left(A_n\right)}_{n=1}^\infty\subset\mathcal{F}$ such that
+              $A_n\cap A_m=\varnothing$ for $n\neq m$,
               $$
               \mathbb{P}\left(\bigcup_{n=1}^\infty A_n\right)
               =\sum_{n=1}^\infty \mathbb{P}(A_n)
@@ -82,13 +78,10 @@ We shall discuss all these notions, give definitions and list their properties.
     \end{itemize}
 \end{definition}
 
-Any single element $\{\omega \} \in\Omega$ is called an elementary event.
+An element $\omega\in\Omega$ is an elementary outcome. If its singleton
+$\{\omega \}$ belongs to $\mathcal{F}$, it is an elementary event.
 
-\begin{remark} As a consequence 
-    $$
-        \mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)
-    $$
-    whenever $A,B\in\mathcal{F}$ and $A\cap B=\varnothing$. In general
+\begin{remark} For any $A,B\in\mathcal{F}$,
     $$
         \mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)
     $$
@@ -96,23 +89,22 @@ Any single element $\{\omega \} \in\Omega$ is called an elementary event.
 
 
 
-\begin{example} Consider an experimant where we toss a dice once. 
-    Then $\Omega=\{1,2,3,4,5,6\}$. 
-    Elementary events: $\{1\}$, $\{2\}$, $\ldots$, $\{6\}$. 
-    An event --- any subset of $\Omega$, e.g. $\{1,4,5\}$.
+\begin{example} Consider an experiment where we roll a die once.
+    Let $\Omega=\{1,2,3,4,5,6\}$ and take all subsets as events.
+    If the die is fair, each singleton has probability $1/6$; for example,
+    the event $\{1,4,5\}$ has probability $1/2$.
 \end{example}
 
-\begin{example} Consider an experiment where we toss a coin once. 
+\begin{example} Consider an experiment where we toss a fair coin once.
     Then $\Omega=\{H, T\}$, $\mathcal{F}$ ---
     all subsets of $\Omega$ and $\mathbb{P}(\{H \})=1/2$, 
     $\mathbb{P}(\{T \})=1/2$
 \end{example}
 
-\begin{example} Consider an experiment where we toss a coin twice. 
-    Then define we can define a probability space as follows
-    $\Omega=\{(H,H), (H, T), (T, H), (T,T)\}$, 
-    $\mathcal{F}$ --- all subset of $\Omega$
-    and
+\begin{example} Consider two independent tosses of a fair coin.
+    We can define a probability space as follows:
+    $\Omega=\{(H,H), (H, T), (T, H), (T,T)\}$,
+    $\mathcal{F}$ is the family of all subsets of $\Omega$, and
     $$
         \mathbb{P}(\{(H,H) \})=\mathbb{P}(\{(H,T) \})
         =\mathbb{P}(\{(T,H) \})
@@ -120,15 +112,15 @@ Any single element $\{\omega \} \in\Omega$ is called an elementary event.
     $$
 \end{example}
 
-\begin{example} Throwing a dot on a segment. Let $\Omega=[0,1]$, $\mathcal{F}$ 
-    is a set of Borel subset of $\Omega$ (it is quite complicated, so you can 
-    think that $\mathcal{F}$ contains almost any subset of $\Omega$). Finally, 
-    let $\mathbb{P}(A)=\mbox{length}(A)$. If $A=[0.2, 0.4]$, then $P(A)=0.2$. If
+\begin{example} Choose a point uniformly on a segment. Let $\Omega=[0,1]$
+    and let $\mathcal{F}$ be the family of Borel subsets of $\Omega$ (the
+    $\sigma$-algebra generated by the open subsets of $[0,1]$). Finally,
+    let $\mathbb{P}(A)=\mbox{length}(A)$. If $A=[0.2, 0.4]$, then $\mathbb{P}(A)=0.2$. If
     $B=[0.7,0.8]$, then $\mathbb{P}(B)=0.1$ and 
     $\mathbb{P}(A\cup B)=\mathbb{P}(A)+\mathbb{P}(B)=0.3$
 \end{example}
 
-\begin{definition} Two events $A,B\subset \Omega$ are called inpedendent if
+\begin{definition} Two events $A,B\in\mathcal{F}$ are called independent if
     $$
         \mathbb{P}(A\cap B)=\mathbb{P}(A)\cdot\mathbb{P}(B)
     $$
@@ -137,7 +129,7 @@ Any single element $\{\omega \} \in\Omega$ is called an elementary event.
 This mathematical definition of independent events is consistent with our usual
 understanding of independent events.
 
-\begin{example} Tossing a coin twice. Let $A$ denote the event that first toss 
+\begin{example} Toss a fair coin twice independently. Let $A$ denote the event that first toss 
     gave tails, and $B$ denote the event that second toss gave heads. Then
     $$
         A=\{(T,H),(T,T)\},\quad B=\{(T,H),(H,H)\},\quad A\cap B=\{(T,H)\},
@@ -147,8 +139,8 @@ understanding of independent events.
         \mathbb{P}(B)=\frac{1}{4}+\frac{1}{4}=\frac{1}{2},\quad
         \mathbb{P}(A\cap B)=\frac{1}{4}
     $$
-    As we see $A$ and $B$ are independent in usual sense and $\mathbb{P}(A\cap
-        B)=\mathbb{P}(A)\cdot\mathbb{P}(B)$.
+    Thus $\mathbb{P}(A\cap B)=\mathbb{P}(A)\mathbb{P}(B)$, so $A$ and $B$
+    are independent.
 \end{example}
 
 \begin{definition} Events $A_1,\ldots,A_n$ are called independent if
@@ -161,19 +153,18 @@ understanding of independent events.
     for any $\{i_1,\ldots,i_m\}\subset \{1,\ldots,n\}$
 \end{definition}
 
-\begin{definition} Let $A$ and $B$ be two events and $P(B)\neq 0$, then the
-    conditional probability of $A$ given $B$ is defined by
+\begin{definition} Let $A$ and $B$ be events with $\mathbb{P}(B)>0$.
+    The conditional probability of $A$ given $B$ is
     $$
         \mathbb{P}(A|B)=\frac{\mathbb{P}(A\cap B)}{\mathbb{P}(B)}
     $$
 \end{definition}
 
-\begin{example} Conditional probability measures how probable the event $A$ is
-    \underline{given} that event $B$ already happened. For example, consider
-    experiment where we toss a coin twice. Then $\Omega=\{(H, H), (H, T), (T,H),
-        (T,T)\}$. Let $A$ be the event that after two tosses we got two different
-    outcomes, and let $B$ be the event that there was at first toss we got head.
-    In this case
+\begin{example} Conditional probability describes how likely $A$ is
+    \underline{given} that $B$ happened. Toss a fair coin twice independently.
+    Then $\Omega=\{(H,H),(H,T),(T,H),(T,T)\}$. Let $A$ be the event that the
+    two tosses give different outcomes, and $B$ the event that the first
+    toss gives heads. In this case
     $$
         A=\{(H,T),(T,H)\}\quad\quad B=\{(H,T),(H,H)\}
     $$
@@ -208,14 +199,14 @@ understanding of independent events.
 
 \subsection{Random variables}
 
-\begin{definition} A random varialbe is a function $X:\Omega\to \mathbb{R}$ on a
+\begin{definition} A random variable is a function $X:\Omega\to \mathbb{R}$ on a
     probability space $(\Omega,\mathcal{F},\mathbb{P})$, such that for any 
     $c\in\mathbb{R}$, the set $\{ \omega\in\Omega: X(\omega)<c\}$ lies 
     in $\mathcal{F}$.
 \end{definition}
 
 \begin{example} Let $A$ be any event in a probability space 
-    $(\Omega,\mathcal{F},\mathbb{P})$. Then the funciton
+    $(\Omega,\mathcal{F},\mathbb{P})$. Then the function
     $$
         1_A:\Omega\to\mathbb{R}:\omega\to
         \begin{cases}
@@ -226,7 +217,7 @@ understanding of independent events.
     is called the indicator function of $A$.
 \end{example}
 
-\begin{example} Consider an experiment where we toss a dice once. Then
+\begin{example} Consider an experiment where we roll a die once. Then
     $$
         X:\Omega\to\mathbb{R}:\omega\to \omega+10
     $$
@@ -238,13 +229,13 @@ understanding of independent events.
     the Bernoulli random variable. We denote this fact as $X\sim Ber(p)$.
 \end{example}
 
-\begin{example} Suppose we are tossing a coin $n$ times. If $X$ is the numbers
-    of tails after $n$ tosses, with say that $X$ is binomial random variable. We
-    write this fact as $X\sim Bin(n,p)$. Clearly $X$ can be represented as a sum
-    of $n$ Bernoulli random variables $X_1,\ldots,X_n$, i.e.
+\begin{example} Suppose we toss a coin independently $n$ times, with probability
+    $p$ of tails on each toss. If $X$ is the number of tails, then $X$ is a
+    binomial random variable. We write $X\sim Bin(n,p)$. It is a sum
+    of $n$ independent Bernoulli random variables $X_1,\ldots,X_n$, i.e.
     $X=X_1+\ldots+X_n$.    % chktex 11
-    Indeed, just pick $X_i=1$ if we got tails at $i$-th toss and $X_i=0$ if we
-    got head at $i$-th toss.
+    Indeed, just pick $X_i=1$ if we got tails on the $i$-th toss and $X_i=0$ if we
+    got heads on the $i$-th toss.
 \end{example}
 
 \begin{example} Let $\Omega$ be a unit square (i.e. $\Omega=[0,1]\times[0,1]$),
@@ -256,7 +247,7 @@ understanding of independent events.
 \end{example}
 
 \begin{definition} If $X:\Omega\to\mathbb{R}$ is a random variable and $A$ is
-    some subset of real numbers then 
+    a Borel subset of the real numbers, then the following set is an event:
     $$
         \{X\in A\}=\{\omega\in\Omega:X(\omega)\in A\}
     $$
@@ -271,13 +262,12 @@ understanding of independent events.
     $$
         \{X\in A\},\quad \{Y\in B\}
     $$
-    are independent for any $A,B\in\mathcal{F}$.
+    are independent for any Borel subsets $A,B\subset\mathbb{R}$.
 \end{definition}
 
-This definition of independence is consistent with usual understanding of
-independent random quantities. Checking by definition that two random variables
-are independent is tedios. Usually it is clear from the context of the problem
-being solved that two random variables are independent.
+Checking independence directly can be tedious. In applications, independence
+may follow from the construction of the experiment or be a modeling assumption.
+It does not follow merely from knowing the individual distributions.
 
 \begin{definition} Random variables $X_1,\ldots,X_n$ are called independent if
     events
@@ -285,22 +275,22 @@ being solved that two random variables are independent.
         \{X_{i_1}\in A_1\},\ldots,\{X_{i_m}\in  A_m\}
     $$
     are independent for any $\{i_1,\ldots,i_m\}\subset \{1,\ldots,n\}$ and any
-    $A_1,\ldots,A_m\in\mathcal{F}$.
+    Borel subsets $A_1,\ldots,A_m\subset\mathbb{R}$.
 \end{definition}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Distributions of random variables}
 
-\begin{definition} Cumulative density function is a function defined by
+\begin{definition} The cumulative distribution function of $X$ is defined by
     $$
         F_X:\mathbb{R}\to [0,1]: t\mapsto \mathbb{P}(X\leq t)
     $$
 \end{definition}
 
-\begin{example} Tossing a coin twice. Again
-    $\Omega=\{(i,j), i,j\in \{1,\ldots,6\} \}$,
-    $\mathbb{P}((i,j))=\frac{1}{36}$ for all
+\begin{example} Roll two fair dice independently.
+    The sample space is $\Omega=\{(i,j):1\leq i,j\leq 6\}$ for integer $i,j$.
+    $\mathbb{P}(\{(i,j)\})=\frac{1}{36}$ for all
     $(i,j)\in \Omega$. Again consider random variable
     $$
         X:\Omega\to\mathbb{R}:(i,j)\mapsto i+j
@@ -352,7 +342,7 @@ being solved that two random variables are independent.
     $$
 \end{example}
 
-\begin{example} Consider an experimant where we drop a dot on a line. 
+\begin{example} Choose a point uniformly on a segment. 
     Let $\Omega=[0,1]$,
     $\mathbb{P}(A)=\mbox{length}(A)$ and
     $$
@@ -379,35 +369,32 @@ being solved that two random variables are independent.
     $$
 \end{example}
 
-From these examples we see that $F_X$ is always a non-decreasing function. 
-If $X$ attains only finitely many values, then $F_X$ has discontinuities, 
-and $X$ is called a discrete random variable. If $F_X$ is continuous, 
-then $X$ is called a continuous random variable.
+The function $F_X$ is nondecreasing and right-continuous. A random variable
+is discrete if its distribution is concentrated on a finite or countable set.
+For a discrete random variable, the jump of $F_X$ at $t$ equals $\mathbb{P}(X=t)$.
 
-\begin{definition} Probability density function is a function defined by
-    \begin{itemize}
-        \item $f_X:\mathbb{R}\to [0,1]: t\mapsto \mathbb{P}(X=t)$ if $X$ is
-              discrete;
-        \item $f_X:\mathbb{R}\to\mathbb{R}: t\mapsto  F_X'(t) $ if $X$ is
-              continuous.
-    \end{itemize}
+\begin{definition} If $X$ is discrete, its probability mass function is
+    $f_X(t)=\mathbb{P}(X=t)$. A probability density function for $X$ is a
+    nonnegative integrable function $f_X$ such that
+    $$
+        F_X(t)=\int_{-\infty}^t f_X(s)\,ds
+    $$
+    for all $t\in\mathbb{R}$. A distribution with a density is called
+    absolutely continuous.
 \end{definition}
 
-\begin{theorem} If $X$ is a continuous random variable, then
-    $$
-        F_X(t)=\int_{-\infty}^t f_X(s)ds
-    $$
-\end{theorem}
+\begin{remark} For an absolutely continuous distribution, $f_X=F_X'$ almost
+    everywhere. Continuity of $F_X$ alone does not guarantee a density.
+\end{remark}
 
-\begin{example} Consider an experimant where we toss a dice twice. Define
-    $\Omega=\{(i,j), i,j\in \{1,\ldots,6\} \}$,
-    $\mathbb{P}((i,j))=\frac{1}{36}$ for all
+\begin{example} Roll two fair dice independently.
+    The sample space is $\Omega=\{(i,j):1\leq i,j\leq 6\}$ for integer $i,j$.
+    $\mathbb{P}(\{(i,j)\})=\frac{1}{36}$ for all
     $(i,j)\in \Omega$. Consider a random variable
     $$
         X:\Omega\to\mathbb{R}:(i,j)\mapsto i+j
     $$
-    Now we shall compute $f_X$ for reasonable values of $X$. That is for
-    $t\in \{2,3,\ldots,12\}$
+    The possible sums are $t\in \{2,3,\ldots,12 \}$. For example,
     $$
         f_X(2)=\mathbb{P}(X=2)=\mathbb{P}(\{(1,1)\})=\frac{1}{36}
     $$
@@ -420,7 +407,7 @@ then $X$ is called a continuous random variable.
     $$
         \ldots
     $$
-    After careful gazing we get
+    Counting the ordered pairs that sum to $k$ gives
     $$
         f_X(k)=
         \begin{cases}
@@ -430,21 +417,16 @@ then $X$ is called a continuous random variable.
     $$
 \end{example}
 
-\begin{example} Consider an experimant where we drop a dot on a line. 
+\begin{example} Choose a point uniformly on a segment. 
     Let $\Omega=[0,1]$,
     $\mathbb{P}(A)=\mbox{length}(A)$ and
     $$
         X:\Omega\to\mathbb{R}:\omega\mapsto \omega
     $$
-    We shall compute $f_X$ for all $t\in\mathbb{R}$
+    Differentiating $F_X$ away from $0$ and $1$ gives the density below.
+    Its endpoint values do not affect probabilities.
     $$
-        f_X(t)=F_X'(t)
-        =\begin{cases}
-            0' & t < 0          \\
-            t' & 0\leq t \leq 1 \\
-            1' & 1 < t          \\
-        \end{cases}
-        =\begin{cases}
+        f_X(t)=\begin{cases}
             0 & t < 0          \\
             1 & 0\leq t \leq 1 \\
             0 & 1 < t          \\
@@ -453,7 +435,7 @@ then $X$ is called a continuous random variable.
 \end{example}
 
 \begin{example} \textbf{(Uniform distribution)} We say that a random variable is
-    uniformly distributed on a segment $[a, b]$ if it has probability density
+    uniformly distributed on a segment $[a, b]$ with $a<b$ if it has probability density
     function of the form
     $$
         f_X(t)
@@ -473,19 +455,19 @@ The following example is central to the whole theory
         f_X(t)
         =\frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{{(t-\mu)}^2}{2\sigma^2}}
     $$
-    In this case we shall write $X\sim Norm(\mu,\sigma^2)$.
+    Here $\sigma>0$ and we shall write $X\sim Norm(\mu,\sigma^2)$.
 \end{definition}
 
 \begin{remark} Consider function
     $$
-        \Phi(t)=\int_{-\infty}^t\frac{1}{\sqrt{2\pi}}e^{-\frac{t^2}{2}}dt
+        \Phi(t)=\int_{-\infty}^t\frac{1}{\sqrt{2\pi}}e^{-\frac{s^2}{2}}\,ds
     $$
     then for any $X$ with normal distribution with parameters $\mu$, $\sigma$ we
     have
     $$
         F_X(t)=\Phi\left(\frac{t-\mu}{\sigma}\right)
     $$
-    In other words $\Phi$ is the cumulative density function of the normal
+    In other words $\Phi$ is the cumulative distribution function of the normal
     random variable with parameters $\mu=0$, $\sigma^2=1$. Normal random
     variables with such parameters are called standard normal random variables.
 \end{remark}
@@ -494,11 +476,11 @@ Later we shall discuss the meaning of parameters $\mu$ and $\sigma$.
 
 \begin{example} \textbf{(Binomial distribution)} Let $X$ be a binomial random
     variable with parameters $n$ and $p$. In other words $X$ is a number of
-    tails after $n$ tosses of coin such that at each toss tails have probability
+    tails after $n$ independent coin tosses such that at each toss tails have probability
     $p$. Clearly $X$ attains values $\{0,\ldots,n\}$. We shall compute $f_X(k)$
     for $k\in \{0,\ldots,n\}$. By definition $f_X(k)=\mathbb{P}(X=k)$. An event
-    $\{X=k\}$ consist of some number elemtary events
-    $\{\omega_1,\ldots\omega_N\}$. The number $N$ of these elementary events
+    $\{X=k\}$ consists of elementary events
+    $\{\omega_1,\ldots,\omega_N\}$. The number $N$ of these elementary events
     equals the number of ways to pick $k$ tosses out of $n$ tosses that will end
     up with tails. This is a standard fact from combinatorics, that the latter
     number is $\binom{n}{k}$. Each elementary event $\omega_i$ corresponds to
@@ -516,21 +498,21 @@ Later we shall discuss the meaning of parameters $\mu$ and $\sigma$.
     \end{align*}
 \end{example}
 
-\begin{definition} \textbf{(Poisson distribution)} Let $X$ be a discrete random
-    variable with probability density function defined by
+\begin{definition} \textbf{(Poisson distribution)} A random variable has
+    the Poisson distribution with parameter $\lambda>0$ if its probability
+    mass function is
     $$
-        f_X(k)=\frac{\lambda^k}{k!}e^{-\lambda}
+        f_X(k)=\frac{\lambda^k}{k!}e^{-\lambda},\qquad k=0,1,2,\ldots,
     $$
-    then we say that $X$ is Poisson random variable with parameter $\lambda$. We
-    denote this fact as $X\sim Pois(\lambda)$.
+    and is zero elsewhere. We write $X\sim Pois(\lambda)$.
 \end{definition}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Quantiles of random variables}
 
-\begin{definition} An $\alpha$-quantile of a random variable $X$ is the smallest
-    number $q$ such that
+\begin{definition} For $0<\alpha<1$, the lower $\alpha$-quantile of a random
+    variable $X$ is the smallest number $q$ such that
     $$
         \mathbb{P}(X\leq q)\geq\alpha
     $$
@@ -538,17 +520,19 @@ Later we shall discuss the meaning of parameters $\mu$ and $\sigma$.
         \alpha$. Notation: $q_\alpha(X)$.
 \end{definition}
 
-Put differently $q_\alpha(X)$ is the smallest value $q$ such that at least
-$100\alpha$ percent of the values of $X$ are less than $q$.
+Put differently, $q_\alpha(X)$ is the smallest value $q$ such that the
+probability of a value at most $q$ is at least $\alpha$.
 
-\begin{example} Tossing a coin twice. Again $\Omega=\{(i,j),
-        i,j\in \{1,\ldots,6\} \}$, $\mathbb{P}(\{(i,j) \})=\frac{1}{36}$ for all
+\begin{example} Roll two fair dice independently. The sample space is
+    $\Omega=\{(i,j):i,j\in \{1,\ldots,6\} \}$, and
+    $\mathbb{P}(\{(i,j)\})=\frac{1}{36}$ for all
     $(i,j)\in \Omega$. Again consider a random variable
     $$
         X:\Omega\to\mathbb{R}:(i,j)\mapsto i+j
     $$
-    Then $q_{0.25}(X)=4$ because 25 percent of the values are less than 4 and 4
-    is the smallest possible constant here.
+    Then $q_{0.25}(X)=5$: $F_X(4)=6/36<0.25$, whereas
+    $F_X(5)=10/36\geq 0.25$, and $F_X$ is constant 
+    on $\{t\in\mathbb{R}: 4\leq t< 5\}$.
 \end{example}
 
 Notation:
@@ -558,11 +542,12 @@ Notation:
     \item $q_{0.75}(X)$ --- third quartile of $X$
 \end{itemize}
 
-Question: Find the median value of the total score after tossing two cubes. Find
+Question: Find the median value of the sum of two independent fair dice rolls. Find
 the 0.99 quantile.
 
-\begin{remark} If $X$ is a continuous random variable, then $q_\alpha(X)$ is a
-    (necessarily unique) root of the equation $F_X(q)=\alpha$.
+\begin{remark} If $F_X$ is continuous, then $q_\alpha(X)$ is the smallest
+    solution of $F_X(q)=\alpha$. There can be several solutions if $F_X$
+    is constant on an interval at level $\alpha$.
 \end{remark}
 
 \begin{example} Dropping a dot on a line. Let $\Omega=[0,1]$,
@@ -579,29 +564,32 @@ the 0.99 quantile.
             1 & 1 < t          \\
         \end{cases}
     $$
-    Since $X$ is a continuous random variable $q_{0.25}(X)$, is a root of the
-    equation $F_X(q)=0.25$. Clearly, q=0.25, so $q_{0.25}(X)=0.25$.
+    Since $F_X$ is continuous, $q_{0.25}(X)$ is the smallest solution of
+    $F_X(q)=0.25$. Here the unique solution is $q=0.25$.
 \end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Expected value of a random variable}
 
-\begin{definition} Expected value of a random variable $X$ is a number
+\begin{definition} A random variable $X$ is integrable if
+    $\int_\Omega |X|\,d\mathbb{P}<\infty$. Its expected value is
+    $\mathbb{E}[X]=\int_\Omega X\,d\mathbb{P}$. In two common cases this gives:
     \begin{itemize}
-        \item $\mathbb{E}[X]=\sum_{k\in \mathcal{X}} k \mathbb{P}(X=k)$ if $X$
-              is discrete ($\mathcal{X}$ is the set of values attained by $X$);
-        \item $\mathbb{E}[X]=\int_{-\infty}^{+\infty}t f_X(t)dt$ if $X$ is
-              continuous;
+        \item $\mathbb{E}[X]=\sum_{k\in \mathcal{X}} k\mathbb{P}(X=k)$ if $X$
+              is discrete and $\mathcal{X}$ is a countable set carrying its law;
+        \item $\mathbb{E}[X]=\int_{-\infty}^{+\infty}t f_X(t)\,dt$ if $X$ has
+              a density.
     \end{itemize}
-    Another notation for expected value is $m_X$.
+    Integrability means the corresponding sum or integral with absolute
+    values is finite. Another notation for expected value is $m_X$.
 \end{definition}
 
-Simply speaking expected value of a random variable is an average value of that
-variable.
+The expected value is a probability-weighted average of the values of $X$.
 
-\begin{example} Tossing a coin twice. Again $\Omega=\{(i,j),
-        i,j\in \{1,\ldots,6\} \}$, $\mathbb{P}((i,j))=\frac{1}{36}$ for all
+\begin{example} Roll two fair dice independently. The sample space is
+    $\Omega=\{(i,j):i,j\in \{1,\ldots,6\} \}$, and
+    $\mathbb{P}(\{(i,j)\})=\frac{1}{36}$ for all
     $(i,j)\in \Omega$. Again consider random variable
     $$
         X:\Omega\to\mathbb{R}:(i,j)\mapsto i+j
@@ -630,27 +618,28 @@ variable.
         \mathbb{E}[X]
         =\int_{-\infty}^{+\infty}t f_X(t)dt
         =\int_{-\infty}^{+\infty}
-        \frac{1}{\sigma\sqrt{2\pi }}
+        \frac{t}{\sigma\sqrt{2\pi }}
         e^{-\frac{{(t-\mu)}^2}{2\sigma^2}} dt
         =\ldots
         =\mu
     $$
-    Thus parameter $\mu$ in the normal distribution is the average value of the
-    random variable.
+    The last equality follows by substituting $u=(t-\mu)/\sigma$:
+    the integral of $u$ against the standard normal density vanishes by
+    symmetry. Thus $\mu$ is the mean of $X$.
 \end{example}
 
-\begin{theorem} Suppose we are given two random variables $X$ and $Y$, then
+\begin{theorem} If $X$ and $Y$ are integrable random variables, then
     $$
         \mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]
     $$
     Even more if $a$ and $b$ --- real numbers, then
     $$
-        \mathbb{E}[aX+bY]=a\mathbb{E}[X]+b\mathbb{E}[y]
+        \mathbb{E}[aX+bY]=a\mathbb{E}[X]+b\mathbb{E}[Y]
     $$
 \end{theorem}
 
-\begin{theorem} If $X$ and $Y$ are two \underline{independent} random variables
-    then
+\begin{theorem} If $X$ and $Y$ are \underline{independent} integrable random
+    variables, then $XY$ is integrable and
     $$
         \mathbb{E}[XY]=\mathbb{E}[X]\cdot\mathbb{E}[Y]
     $$
@@ -670,18 +659,20 @@ variable.
 \end{example}
 
 \begin{theorem} \textbf{(Law of the unconscious statistician, a.k.a. LOTUS)} Let
-    $X$ be a random variable and $g:\mathbb{R}\to\mathbb{R}$ be any funciton,
-    then
+    $X$ be a random variable and $g:\mathbb{R}\to\mathbb{R}$ a Borel measurable
+    function such that $g(X)$ is integrable. Then
+    If $\mu_X(A)=\mathbb{P}(X\in A)$ denotes the law of $X$, then
+    $\mathbb{E}[g(X)]=\int_{\mathbb{R}}g(t)\,d\mu_X(t)$. In particular:
     \begin{itemize}
         \item $\mathbb{E}[g(X)]=\sum_{k\in\mathcal{X}}g(k)\mathbb{P}(X=k)$ if
-              $X$ is discrete ($\mathcal{X}$ --- values attained by $X$);
-        \item $\mathbb{E}[g(X)]=\int_{-\infty}^{+\infty} g(t)f_X(t)dt$ if $X$ is
-              continuous.
+              $X$ is discrete and $\mathcal{X}$ is a countable set carrying its law;
+        \item $\mathbb{E}[g(X)]=\int_{-\infty}^{+\infty} g(t)f_X(t)\,dt$ if $X$
+              has a density.
     \end{itemize}
 \end{theorem}
 
-\begin{example} Let $X$ be a bernoulli random variable with parameter $p$. Then
-    $\mathcal{X}={0,1}$ and by the LOTUS
+\begin{example} Let $X$ be a Bernoulli random variable with parameter $p$. Then
+    $\mathcal{X}=\{0,1\}$ and by the LOTUS
     $$
         \mathbb{E}[X^2]=
         0^2\cdot\mathbb{P}(X=0)+1^2\cdot\mathbb{P}(X=1)
@@ -693,8 +684,8 @@ variable.
 
 \subsection{Variance and standard deviation of a random variable}
 
-\begin{definition} Variance of a random variable $X$ is the expected value of
-    the random variable ${(X-\mathbb{E}[X])}^2$. In other words
+\begin{definition} For a random variable $X$ with finite second moment, its
+    variance is the expected squared deviation from its mean:
     $$
         \mathbb{V}[X]=\mathbb{E}[{(X-\mathbb{E}[X])}^2]
     $$
@@ -704,7 +695,7 @@ variable.
     $$
         \mathbb{V}[X]=\mathbb{E}[X^2]-{\mathbb{E}[X]}^2
     $$
-    If $X$ is a continuous random variable, then
+    If $X$ has a density, then
     $$
         \mathbb{V}[X]
         =\int_{-\infty}^{+\infty} {(t-\mathbb{E}[X])}^2 f_X(t)dt
@@ -713,10 +704,9 @@ variable.
     $$
 \end{remark}
 
-Variance shows how volatile values of $X$ are. Variance shows how much they are
-different from the expecqted value. In practice it is more convinient to work
-with another quantity called the standard deviation. This characteristic has the
-advantage that it is measured in the same units as the expected value.
+Variance measures the average squared distance of $X$ from its expected value.
+The standard deviation measures spread in the original units of $X$ rather
+than in squared units.
 
 \begin{definition} The standard deviation of a random variable $X$ is defined as
     $$
@@ -740,7 +730,7 @@ advantage that it is measured in the same units as the expected value.
         \mathbb{V}[X]
         =\int_{-\infty}^{+\infty}{(t-\mathbb{E}[X])}^2 f_X(t)dt
         =\int_{-\infty}^{+\infty}{(t-\mu)}^2
-        \frac{1}{\sqrt{2\pi\sigma}}e^{-\frac{{(t-\mu)}^2}{2\sigma^2}}dt
+        \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{{(t-\mu)}^2}{2\sigma^2}}dt
         =\ldots
         =\sigma^2
     $$
@@ -751,8 +741,8 @@ advantage that it is measured in the same units as the expected value.
     deviation of the random variable.
 \end{example}
 
-\begin{theorem} Suppose we are given two \underline{independent} random
-    variables $X$ and $Y$, then
+\begin{theorem} If $X$ and $Y$ are \underline{independent} random variables
+    with finite second moments, then
     $$
         \mathbb{V}[X+Y]=\mathbb{V}[X]+\mathbb{V}[Y]
     $$
@@ -768,8 +758,8 @@ advantage that it is measured in the same units as the expected value.
     $X=X_1+\ldots+X_n$,  % chktex 11
     where $X_1,\ldots,X_n\sim Ber(p)$. As we showed earlier
     $\mathbb{V}[X_1]=\ldots=\mathbb{V}[X_n]=p(1-p)$,   % chktex 11
-    so from independece of
-    $X_1,\ldots, X_n$ and the previous remark we get
+    so from independence of
+    $X_1,\ldots, X_n$ and the preceding theorem we get
     $$
         \mathbb{V}[X]
         =\mathbb{V}[X_1+\ldots+X_n]    % chktex 11
@@ -783,65 +773,53 @@ advantage that it is measured in the same units as the expected value.
 
 \subsection{De Moivre–Laplace theorem}
 
-The following thoerem states informally that for big values of $n$ 
-binomial random variables behave like normal varaibles
+For large $n$, binomial probabilities near the mean can be approximated
+using the normal distribution. There are two forms of this result.
 
-\begin{theorem} Let $X$ be a binomial random variable with parameters $n$ and
-    $p$ where $0<p<1$. Then $f_X(k)\approx f_Y(k)$ for the normal random
-    variable $Y$ with parameters $\mu=np$ and $\sigma^2=np(1-p)$. More
-    explicitly
+\begin{theorem} \textbf{(Local form)} Fix $0<p<1$ and let $X_n\sim Bin(n,p)$.
+    Put $\sigma_n=\sqrt{np(1-p)}$ and $z_n=(k_n-np)/\sigma_n$ for a sequence
+    of integers $k_n$. If $z_n\to z\in\mathbb{R}$, then
     $$
-        f_X(k)
-        =\binom{n}{k}p^k {(1-p)}^{n-k}
-        \underset{n\to\infty}{\to}
-        \frac{1}{\sqrt{2\pi \cdot np(1-p)}}e^{-\frac{{(k-np)}^2}{2np(1-p)}}
+        \sigma_n\mathbb{P}(X_n=k_n)
+        \underset{n\to\infty}{\to}\frac{1}{\sqrt{2\pi}}e^{-z^2/2}.
+    $$
+    Equivalently, along such a sequence, $\mathbb{P}(X_n=k_n)$ is asymptotic to
+    $\frac{1}{\sigma_n\sqrt{2\pi}}e^{-z_n^2/2}$.
+\end{theorem}
+
+\begin{theorem} \textbf{(Integral form)} Fix $0<p<1$ and let $X_n\sim Bin(n,p)$.
+    For every $t\in\mathbb{R}$,
+    $$
+        \mathbb{P}\left(\frac{X_n-np}{\sqrt{np(1-p)}}\leq t\right)
+        \underset{n\to\infty}{\to}\Phi(t).
     $$
 \end{theorem}
 
-This theorem has another form (the so called integral form).
-
-\begin{theorem} Let $X$ be a binomial random variable with parameters $n$ and
-    $p$ where $0<p<1$. Then $F_X(t)\approx F_Y(t)$ for the normal random
-    variable $Y$ with parameters $\mu=np$ and $\sigma=np(1-p)$. More explicitly
+\begin{remark} A common rule of thumb is to use the normal approximation
+    when both $np$ and $n(1-p)$ exceed $10$. For an integer $k$,
     $$
-        F_X(t)
-        =\mathbb{P}(X\leq t)
-        \underset{n\to\infty}{\to}
-        \int_{-\infty}^k
-        \frac{1}{\sqrt{2\pi \cdot np(1-p)}}
-        e^{-\frac{{(s-np)}^2}{2np(1-p)}}ds
-        =\Phi\left(\frac{k-np}{\sqrt{np(1-p)}}\right)
+        F_{X_n}(k)\approx\Phi\left(\frac{k+\frac{1}{2}-np}{\sqrt{np(1-p)}}\right).
     $$
-\end{theorem}
-
-These theorems assume that $n$ has to be big enough. How big should $n$ be in
-practice?
-
-\begin{remark} Let $X$ be a binomial random variable with parameters $n$ and $p$
-    where $pn>10$ and $n(1-p)>10$.  Then
-    $$
-        F_X(k)\approx\Phi\left(\frac{k+\frac{1}{2}-np}{\sqrt{np(1-p)}}\right)
-    $$
+    The continuity correction of $1/2$ puts the boundary halfway between
+    $k$ and $k+1$. The rule of thumb does not guarantee accuracy in the
+    extreme tails.
 \end{remark}
 
 \subsection{Law of large numbers}
 
-The following theorem states informally that average of a big number of equally
-distributed random variables approaches their expected value. This is one of the
-foundational theorems of probability theory which gives a firm basis for
-applications in real world problems.
+The law of large numbers says that averages of independent observations with
+the same distribution approach their common expected value.
 
-\begin{definition} We say that a sequence of random variables $X_1,\ldots,X_n$
-    is i.i.d.\ if its random variables are independent and identically
-    distributed. In other words they are independent and have the same
-    cumulative density function.
+\begin{definition} A sequence of random variables is i.i.d.\ if every finite
+    subfamily is independent and all the variables have the same cumulative
+    distribution function.
 \end{definition}
 
-Clearly, if $X_1,\ldots,X_n$ are i.i.d., then these random variables have equal
-characterstics like quantiles, mean, standard deviation and many others.
+Thus i.i.d.\ random variables have the same quantiles and, whenever they
+exist, the same mean and standard deviation.
 
-\begin{theorem} \textbf{(Weak law of large numbers)}. Let $X_1,\ldots,X_n$ be
-    i.i.d.\ with expected value $\mu$, then for all $\epsilon>0$ we have
+\begin{theorem} \textbf{(Weak law of large numbers)}. Let $X_1,X_2,\ldots$ be
+    i.i.d.\ with $\mathbb{E}[|X_1|]<\infty$ and mean $\mu$. Then for all $\epsilon>0$,
     $$
         \mathbb{P}\left(\left|\frac{X_1+\ldots+X_n}{n}    % chktex 11
         -\mu\right|<\epsilon\right)\underset{n\to\infty}{\to}1
@@ -849,29 +827,28 @@ characterstics like quantiles, mean, standard deviation and many others.
 \end{theorem}
 
 \begin{theorem} \textbf{(Strong law of large numbers)}.
-    Let $X_1,\ldots,X_n$ be    % chktex 11
-    i.i.d.\ with expected value $\mu$, then
+    Let $X_1,X_2,\ldots$ be i.i.d.\ with $\mathbb{E}[|X_1|]<\infty$
+    and mean $\mu$. Then
     $$
-        \mathbb{P}\left(\frac{X_1+\ldots+X_n}{n}    % chktex 11
-        =\mu\right)\underset{n\to\infty}{\to}1
+        \mathbb{P}\left(\lim_{n\to\infty}\frac{X_1+\ldots+X_n}{n}    % chktex 11
+        =\mu\right)=1.
     $$
+    The averages converge to $\mu$ almost surely; this does not mean they
+    are eventually equal to $\mu$.
 \end{theorem}
 
 \subsection{Central limit theorem}
 
-Cental limit theorem is no doubt the most important theorem of probability
-theory. Most non-trivial results are based on this fact. It essentially says
-that the average of i.i.d.\ random variables behave like a normal random
-variable. Compare this with the law of large numbers.
+The law of large numbers describes where the sample average goes. The central
+limit theorem describes its fluctuations: after centering and rescaling,
+the distribution of the sample average approaches a normal distribution.
 
-Before stating the theorem we shall give a short remark on characteristics of
-the average of i.i.d.\ random variables.
+Before stating the theorem, we compute the mean and variance of the sample
+average.
 
-\begin{remark} Let $X_1,\ldots,X_n$ be i.i.d.\ random variables. Let
-    $Y=\frac{1}{n}(X_1+\ldots+X_n)$  % chktex 11
-    be their average. Since $X_1,\ldots,X_n$
-    identically distributed, then they have the same expected value and
-    varianece
+\begin{remark} Let $X_1,\ldots,X_n$ be i.i.d.\ random variables with finite
+    second moments. Let $Y=\frac{1}{n}(X_1+\cdots+X_n)$ be their average. Since
+    they are identically distributed, their expected values and variances agree:
     $$
         \mathbb{E}[X_1]
         =\ldots=\mathbb{E}[X_n]             % chktex 11
@@ -901,14 +878,13 @@ the average of i.i.d.\ random variables.
     $$
 \end{remark}
 
-\begin{theorem} Let $X_1,\ldots,X_n$ be i.i.d.\ with expected value $\mu$ and
-    variance $\sigma^2$. Let $Y=\frac{1}{n}(X_1+\ldots+X_n)$     % chktex 11
-    be their average. Then the random variable
-    $Z_Y=\sqrt{n}\frac{Y-\mu}{\sigma}$ has cumulative
-    density function approximately equal to the cumulative density funciton of
-    the standard normal distribution:
+\begin{theorem} Let $X_1,X_2,\ldots$ be i.i.d.\ with mean $\mu$ and
+    variance $0<\sigma^2<\infty$. Let $Y_n=\frac{1}{n}(X_1+\cdots+X_n)$
+    be the average of the first $n$ observations. For every $t\in\mathbb{R}$,
+    the cumulative distribution function of
+    $Z_n=\sqrt{n}(Y_n-\mu)/\sigma$ satisfies
     $$
-        F_{Z_Y}(t)\underset{n\to\infty}{\to}\Phi(t)
+        F_{Z_n}(t)\underset{n\to\infty}{\to}\Phi(t).
     $$
     More explicitly
     $$
@@ -916,45 +892,39 @@ the average of i.i.d.\ random variables.
         \frac{
             \frac{1}{n}(X_1+\ldots+X_n)-\mu    % chktex 11
         }{\frac{1}{\sqrt{n}}\sigma}
-        <t\right)
+        \leq t\right)
         \underset{n\to\infty}{\to}
         \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{t} e^{-\frac{s^2}{2}}ds
     $$
 \end{theorem}
 
-\begin{remark} One can note that De Moivre-Laplace theorem is nothing more than
-    a central limit theorem applied to i.i.d. Bernoulli random variables.
+\begin{remark} The integral form of the De Moivre-Laplace theorem is the
+    central limit theorem applied to i.i.d.\ Bernoulli random variables.
+    The local form is a separate statement about individual point probabilities.
 \end{remark}
 
 \section{Statistics}
 
-In probability theory we study characteristics and behaviour of random variables
-assuming that we know the probability space or at least the cumulative density
-functions. In real world it is not possible to get the exact description of a
-probability space for our problem or a precise formula for the densities of
-random variables.
+In probability theory we study random variables under a specified probability
+model. In statistics we work in the other direction: we use observed data to
+learn about an unknown model or some of its characteristics.
 
-The best we can do is to make a good guess about random variable distributions
-based on some numbers of observations. For example, tossing a coin 10000 times
-and observing heads in 5053 time we can be quite confident that this coin is
-described by a Bernoulli random variable with parameter $p=1/2$. To be
-absolutely sure about distribution of the coin we had to make infinitely many
-tossing, which is impossible in practice. Therefore we need to study random
-variables given only finitely many observations.
+For example, suppose a coin lands heads $5053$ times in $10000$ independent
+tosses. The observed proportion $0.5053$ estimates the probability of heads
+and is close to $1/2$, but it does not prove that the coin is fair. Statistical
+methods help us quantify the uncertainty that comes from having only finitely
+many observations.
 
 The goal of statistics is to give us tools to
 \begin{enumerate}
-    \item approximately recover distributions of random variables given finite
-          number of observations;
-    \item approximately compute random variables characteristics given finite
-          number of observations;
-    \item for a given level of confidence answer questions regarding random
-          variable behaviour;
-    \item predict values of dependent random variables given finite number of
-          observations of independent random variables.
+    \item estimate distributions from finitely many observations;
+    \item estimate characteristics of those distributions;
+    \item assess whether the observations are compatible with a specified
+          model or hypothesis;
+    \item model or predict a response using observed predictors.
 \end{enumerate}
-These four big problems have their names: distribution estimation, point
-estimation, hypothesis testing and regression respectively.
+These problems include distribution estimation, point estimation, hypothesis
+testing, and regression, respectively.
 
 \subsection{Samples, observations, sample statistics}
 
@@ -969,34 +939,29 @@ estimation, hypothesis testing and regression respectively.
         X$.
 \end{definition}
 
-\begin{example} Assume we have a fair coin and we toss it $n$ times. Outcomes of
-    the tossed coin are described by a random variable $X$. Let $X_i$ denote the
-    random variable describing coin side on the $i$-th toss. Then
-    $\mathscr{X}=(X_1,\ldots,X_n)$ is a sample of the size $n$ of the random
-    variable $X$, where $X$ is a random variable representing outcome of the
-    flipped coin.
+\begin{example} Toss a fair coin independently $n$ times. Let $X_i$ be $1$
+    if the $i$-th toss lands heads and $0$ otherwise. Then
+    $\mathscr{X}=(X_1,\ldots,X_n)$ is a sample from the Bernoulli distribution
+    with parameter $1/2$.
 \end{example}
 
-\begin{definition} Let $\mathscr{X}$ be a sample of the random variable
-    $X:\Omega\to\mathbb{R}$ defined on a probability 
-    space $(\Omega,\mathcal{F},\mathbb{P})$. For any
-    fixed elementary event $\omega\in\Omega$ the sequence of numbers
-    $x=(X_1(\omega),\ldots,X_n(\omega))$ is called on observation of $X$ of size
-    $n$.
+\begin{definition} For any fixed outcome $\omega\in\Omega$, the vector
+    $x=(X_1(\omega),\ldots,X_n(\omega))$ is an observation of the sample
+    $\mathscr{X}=(X_1,\ldots,X_n)$. Its entries are the individual
+    observations.
 \end{definition}
 
-\begin{example} Assume we have a fair coin and we toss it 5 times. Outcomes of
-    the tossed coin are described by a random variable $X$. Suppose we got the
-    following outcomes $x=(H,H,T,T,H)$. Then $x$ is called the observations of
-    the random variable $X$.
+\begin{example} In five coin tosses, the outcome sequence $(H,H,T,T,H)$
+    gives the observed sample vector $x=(1,1,0,0,1)$ under the coding above.
 \end{example}
 
-\begin{definition} Let $\mathscr{X}$ be a sample of size $n$. A statistic $T$ is
-    a random variable which is a function of sample $\mathscr{X}$.
+\begin{definition} A statistic is a measurable function $T(\mathscr{X})$
+    of the sample that does not depend on unknown parameters. Evaluating it
+    at the observed sample vector gives the numerical value $T(x)$.
 \end{definition}
 
-\begin{example} Let $\mathscr{X}$ be a sample of size $n$ of the random variable
-    $X$. Then we define the following statistics
+\begin{example} Let $\mathscr{X}$ be a sample of size $n$ from the random
+    variable $X$. The following are statistics ($s^2$ requires $n\geq2$):
     \begin{itemize}
         \item sample mean $$m(\mathscr{X})=\frac{1}{n}\sum_{i=1}^n X_i$$
         \item sample $k$-th moment $$m_{k}(\mathscr{X})=\frac{1}{n}\sum_{i=1}^n
@@ -1029,7 +994,8 @@ estimation, hypothesis testing and regression respectively.
     $$
 \end{remark}
 
-\begin{remark} Let $\mathscr{X}$ be a sample from the random variable $X$, then
+\begin{remark} Let $\mathscr{X}$ be a sample from $X$ and assume that
+    $\mathbb{E}[|X|^k]<\infty$. Then
     $$
         \mathbb{E}[m_{k}(\mathscr{X})]=\mathbb{E}[X^k]
     $$
@@ -1045,8 +1011,8 @@ estimation, hypothesis testing and regression respectively.
     $$
 \end{remark}
 
-\begin{remark}\label{ExpecStats} Let $\mathscr{X}$ be a sample from the random
-    variable $X$, then
+\begin{remark}\label{ExpecStats} Let $\mathscr{X}$ be a sample from $X$ with
+    $n\geq2$ and $\mathbb{E}[X^2]<\infty$. Then
     $$
         \mathbb{E}[m(\mathscr{X})]=m_X,
         \quad\quad
@@ -1111,33 +1077,35 @@ estimation, hypothesis testing and regression respectively.
 
 \subsection{Distribution estimates}
 
-As we have seen earlier the most single important characteristic of a random
-variable is its distribution function. Given a set of observations of a random
-variable one can construct an approximation of this distribution function. The
-construction is pretty straightforward.
+The cumulative distribution function describes the distribution of a
+real-valued random variable. Its empirical counterpart replaces probabilities
+by observed proportions.
 
 \begin{definition} Let $\mathscr{X}$ be a sample from a random variable $X$.
-    Then the parametric random variable
+    The random function
     $$
-        F_{\mathscr{X}}(t)=\frac{1}{n}\sum_{i=1}^n 1_{\{X_i<t\}}
+        F_{\mathscr{X}}(t)=\frac{1}{n}\sum_{i=1}^n 1_{\{X_i\leq t\}}
     $$
     is called the empirical cumulative distribution function.
 \end{definition}
 
-For every $t$ this statistic gives a good approximation for $F_X(t)$.
+At fixed $t$, the indicators are i.i.d.\ Bernoulli random variables with
+mean $F_X(t)$, so the weak law of large numbers gives the following result.
 
-\begin{theorem} Let $\mathscr{X}$ be a sample from a random variable $X$. Then
-    for all $t\in\mathbb{R}$ and $\epsilon>0$
+\begin{theorem} Let $\mathscr{X}$ consist of the first $n$ terms of an i.i.d.\
+    sequence with the same law as $X$. For all $t\in\mathbb{R}$ and $\epsilon>0$
     $$
         \mathbb{P}(|F_{\mathscr{X}}(t)-F_X(t)|>\epsilon)
         \underset{n\to\infty}{\to}0
     $$
 \end{theorem}
 
-Even stronger result is true
+The next result says that the error goes to zero uniformly over all
+thresholds $t$, in probability.
 
-\begin{theorem} Let $\mathscr{X}$ be a sample from a random variable $X$. Then
-    for all $\epsilon>0$
+\begin{theorem} Let $X_1,X_2,\ldots$ be an i.i.d.\ sequence with the same
+    law as $X$, and form $\mathscr{X}$ from its first $n$ terms. For all
+    $\epsilon>0$ we have
     $$
         \mathbb{P}\left(\sup_{t\in\mathbb{R}}|
         F_{\mathscr{X}}(t)-F_X(t)|>\epsilon\right)\underset{n\to\infty}{\to}0
@@ -1151,48 +1119,41 @@ Even stronger result is true
     approximation will be
     \begin{align*}
         F_{\mathscr{X}}(t)(\omega)
-         & =\frac{1}{n}\sum_{i=1}^{n} 1_{\{X_i(\omega)<t\}} \\
-         & =\frac{1}{8}\sum_{i=1}^{8} 1_{\{X_i(\omega)<t\}} \\
+         & =\frac{1}{n}\sum_{i=1}^{n} 1_{\{X_i(\omega)\leq t\}} \\
+         & =\frac{1}{8}\sum_{i=1}^{8} 1_{\{X_i(\omega)\leq t\}} \\
          & =\frac{1}{8}\left(
-        1_{1<t}+1_{2<t}+1_{4<t}+1_{2<t}+1_{4<t}+1_{1<t}+1_{3<t}+1_{1<t}
-        \right)                                             \\
+         1_{1\leq t}+1_{2\leq t}+1_{4\leq t}+1_{2\leq t}
+             +1_{4\leq t}+1_{1\leq t}+1_{3\leq t}+1_{1\leq t}
+         \right)                                             \\
          & =\frac{1}{8}\left(
-        3\cdot 1_{1<t}+2\cdot 1_{2<t}+1_{3<t}+2\cdot 1_{4<t}
+         3\cdot 1_{1\leq t}+2\cdot 1_{2\leq t}+1_{3\leq t}+2\cdot 1_{4\leq t}
         \right)                                             \\
     \end{align*}
     Therefore
     $$
         F_{\mathscr{X}}(t)(\omega)
         =\begin{cases}
-            0           & < t \leq 1   \\
-            \frac{3}{8} & 1 < t \leq 2 \\
-            \frac{5}{8} & 2 < t \leq 3 \\
-            \frac{6}{8} & 3 < t \leq 4 \\
-            1           & 4 < t
+            0           & t < 1         \\
+            \frac{3}{8} & 1 \leq t < 2 \\
+            \frac{5}{8} & 2 \leq t < 3 \\
+            \frac{6}{8} & 3 \leq t < 4 \\
+            1           & 4 \leq t
         \end{cases}
     $$
 \end{example}
 
 \subsection{Point estimates}
 
-Suppose we study a random variable $X$. We have $n$ observations
-$x=(x_1,\ldots,x_n)\in\mathbb{R}^n$ and we want to know the distribution of $X$.
-In practice we usually have a good guess of what type of distribution $X$ should
-have. It might be a normal distribution or a binomial distribution or a Poisson
-distribution. All these classes of distributions are parametric meaning that you
-need to specify some parameters to pick a concrete distribution of the class.
-For example you need to know exact values of $\mu$ and $\sigma^2$ to speak of 
-the normal distribution $Norm(\mu,\sigma^2)$. Now given observations
-$x\in\mathbb{R}^n$ and a class of distributions $X$ belongs to we can hope to
-find parameters of the specific distribution of $X$. This is the primary goal of
-point estimations theory.
+Suppose we observe $x=(x_1,\ldots,x_n)$ and model the underlying distribution
+as belonging to a specified family, such as the normal, binomial, or Poisson
+family. For example, a normal distribution is specified by its mean $\mu$ and
+variance $\sigma^2$. Point estimation uses the observations to produce a
+single value for each parameter of interest.
 
-\begin{definition} Let $\mathcal{D}$ be a family of distributions. We say that
-    $\mathcal{D}$ is a parametric family if there is a set of parameters
-    $\Theta\subset\mathbb{R}^k$ such that any distribution $D\in\mathcal{D}$ is
-    uniquely determined by some group of parameters $\theta\in\Theta$. We write
-    this fact as
-    $\mathcal{D}=\{D_\theta:\theta=(\theta_1,\ldots,\theta_k)\in\Theta \}$.
+\begin{definition} A parametric family of distributions is an indexed
+    family $\mathcal{D}=\{D_\theta:\theta\in\Theta \}$, where the parameter
+    space $\Theta$ is a subset of $\mathbb{R}^k$. The family is identifiable
+    if $D_\theta=D_{\theta'}$ implies $\theta=\theta'$.
 \end{definition}
 
 \begin{example} Let $\Theta=\mathbb{R}_+$. Then the class of Poisson
@@ -1216,32 +1177,35 @@ point estimations theory.
     $$
 \end{example}
 
-\begin{definition} Let $X$ be a random variable with distribution from a
-    parametric family
-    $\mathcal{D}=\{D_\theta:\theta=(\theta_1,\ldots,\theta_k)\in\Theta \}$. Let
-    $\mathscr{X}$ be a sample of $X$. A statistic $T$ is called a point
-    estimation of $\theta_i\in\mathbb{R}$ if
+\begin{definition} Suppose $\mathscr{X}$ is an i.i.d.\ sample from $D_\theta$.
+    A statistic $T(\mathscr{X})$ used to estimate $\theta_i$ is called a
+    point estimator; its observed value $T(x)$ is a point estimate.
+    The estimator is unbiased if
     $$
-        \mathbb{E}[T(\mathscr{X})]=\theta_i
+        \mathbb{E}_\theta[T(\mathscr{X})]=\theta_i
+        \quad\text{for every }\theta\in\Theta.
     $$
+    Here $\mathbb{E}_\theta$ denotes expectation under the model $D_\theta$.
 \end{definition}
 
-\begin{example} Let $X\sim Norm(\mu,\sigma^2)$ be a normal random variable. Let
-    $\mathscr{X}$ be a sample from $X$. Then $m(\mathscr{X})$ is a point
-    estimation of $\mu$ and $s^2(\mathscr{X})$ is a point estimation of
-    $\sigma^2$. Indeed, since $X$ is normal, then $m_X=\mu$ and
-    $s_X^2=\sigma^2$. Now using remark~\ref{ExpecStats} we get
+\begin{example} Let $X\sim Norm(\mu,\sigma^2)$ and let $\mathscr{X}$ be
+    a sample from $X$ with $n\geq2$. Then $m(\mathscr{X})$ and
+    $s^2(\mathscr{X})$ are unbiased estimators of $\mu$ and $\sigma^2$,
+    respectively. By remark~\ref{ExpecStats},
     $$
         \mathbb{E}[m(\mathscr{X})]=m_X=\mu,
         \quad\quad
-        \mathbb{E}[s^2(\mathscr{X})]=s_X=\sigma^2
+        \mathbb{E}[s^2(\mathscr{X})]=s_X^2=\sigma^2
     $$
 \end{example}
 
 \begin{example} Let $X\sim Unif(a, b)$ be a random variable uniformly
-    distributed on $[a, b]$. Let $\mathscr{X}$ be a sample from $X$. Consider
-    statistics $L(\mathscr{X})=\min(X_1,\ldots,X_n)$ and
-    $U(\mathscr{X})=\max(X_1,\ldots,X_n)$ then one can show that
+    distributed on $[a,b]$ with $a<b$. Let $\mathscr{X}$ be a sample from
+    $X$ with $n\geq2$. Write $L(\mathscr{X})=\min(X_1,\ldots,X_n)$ and
+    $U(\mathscr{X})=\max(X_1,\ldots,X_n)$. Independence gives
+    $\mathbb{P}(L>t)={((b-t)/(b-a))}^n$ and
+    $\mathbb{P}(U\leq t)={((t-a)/(b-a))}^n$ for $a\leq t\leq b$.
+    Integrating the two tail probabilities over $[a,b]$ and adding $a$ gives
     $$
         \mathbb{E}[L(\mathscr{X})]=a+\frac{1}{n+1}(b-a),
         \quad\quad
@@ -1262,13 +1226,12 @@ point estimations theory.
         \quad\quad
         B(\mathscr{X})=\frac{n U(\mathscr{X})-L(\mathscr{X})}{n-1}
     $$
-    are point estimates for $a$ and $b$.
+    are unbiased point estimators for $a$ and $b$, respectively.
 \end{example}
 
-\begin{example} Let $x=(1,2,3,1,3,1,4)$ be observations of the random variable
-    $X$ with uniform distribution on some segment $[a,b]$. Our observation
-    corresponds to some elementary event $\omega$, so
-    $(X_1(\omega),\ldots,X_n(\omega))=(1,2,3,1,3,1,4)$ In our case $n=7$ and
+\begin{example} Suppose $x=(1,2,3,1,3,1,4)$ is the observed sample vector
+    from a uniform distribution on an unknown interval $[a,b]$. Here $n=7$,
+    and the observed minimum and maximum are
     $$
         L(\mathscr{X})(\omega)=\min(1,2,3,1,3,1,4)=1,
         \quad\quad
@@ -1286,15 +1249,13 @@ point estimations theory.
 
 \subsection{Hypothesis testing}
 
-Given observation of a random variable $X$ we can make several guesses about
-random variable distribution. These guesses are called hypotheses. Our goal is
-to construct a function that chooses one of the hypothesis given observations of
-$X$. Such functions are called a criteria. Since we can inspect only finitely
-many observations there is always a possibility that our criterion chooses a
-wrong hypothesis. We want this to happen as rarely as possible.
+Given observations, we can ask which probability laws are compatible with
+the data. A hypothesis specifies a law, or a family of laws, for the sample.
+A test uses the observations to decide whether to reject a particular
+hypothesis. Because the sample is finite, the decision can be wrong.
 
-\begin{definition} Let $\mathscr{X}$ be a sample. A hypothesis $H$ is any
-    proposition regarding $\mathscr{X}$.
+\begin{definition} Let $\mathscr{X}$ be a sample. A statistical hypothesis
+    $H$ is a set of possible joint laws for $\mathscr{X}$.
 \end{definition}
 
 \begin{example} Let $\mathscr{X}$ be a sample. The following statements are
@@ -1302,20 +1263,21 @@ wrong hypothesis. We want this to happen as rarely as possible.
     \begin{itemize}
         \item all random variables $X_1,\ldots,X_n$ in $\mathscr{X}$ are
               independent;
-        \item all random variables $X_1,\ldots,X_n$ in $\mathscr{X}$ are i.i.d;
-        \item $\mathscr{X}$ is a sample from Bernoulli random variable with
-              $p=1/2$;
-        \item $\mathscr{X}$ is a sample from normal random variable with
-              $\mu\in[0.25,0.75]$ and $\sigma^2\in[1,2]$;
+        \item all random variables $X_1,\ldots,X_n$ in $\mathscr{X}$ are i.i.d.;
+        \item $\mathscr{X}$ is an i.i.d.\ sample from a Bernoulli distribution
+              with parameter $p=1/2$;
+        \item $\mathscr{X}$ is an i.i.d.\ sample from a normal distribution
+              with $\mu\in[0.25,0.75]$ and $\sigma^2\in[1,2]$.
     \end{itemize}
 \end{example}
 
-\begin{definition} A hypothesis $H$ is called simple if it has the form:
-    $\mathscr{X}$ is a sample from distribution $D$. Otherwise $H$ is
-    composite.
+\begin{definition} A hypothesis $H$ is called simple if it specifies exactly
+    one joint law for $\mathscr{X}$. It is called composite if it allows more
+    than one joint law.
 \end{definition}
 
-\begin{example} Here are a few examples of simple and composite hypotheses:
+\begin{example} Here and below, notation such as $\mathscr{X}\sim
+    Norm(1,2^2)$ means an i.i.d.\ sample from the indicated distribution.
     \begin{itemize}
         \item $\mathscr{X}\sim Norm(1, 2^2)$ --- simple hypothesis;
         \item $\mathscr{X}\sim Unif(1, 5)$ --- simple hypothesis;
@@ -1328,33 +1290,32 @@ wrong hypothesis. We want this to happen as rarely as possible.
     \end{itemize}
 \end{example}
 
-Now we shall formalize the notion of criterion for hypotheses testing.
+We now formalize the decision rule used for hypothesis testing.
 
-\begin{definition} Let $H_1,\ldots H_k$ be a set of hypotheses. Then any
-    function of the form
+\begin{definition} Let $H_1,\ldots,H_k$ be mutually exclusive hypotheses.
+    A measurable decision rule
     $$
         \delta:\mathbb{R}^n\to \{H_1,\ldots, H_k\}
     $$
     is called a criterion.
 \end{definition}
 
-\begin{remark} In practice we usually consider criteria with two hypotheses
-    $\{H_1, H_2\}$. The hypothesis $H_1$ is called the null hypothesis, and
-    $H_2$ is called the alternative.
+\begin{remark} We usually consider two hypotheses. The hypothesis $H_1$ is
+    called the null hypothesis, and $H_2$ is the alternative. The two
+    decisions are to reject $H_1$ or not to reject it. Failure to reject
+    $H_1$ is not proof that it is true.
 \end{remark}
 
-It is rarely possible to develop a criterion that does not make mistakes. In
-order to quantify mistakes that a criterion can make we give the following
-definition.
+The error probability is computed under the law generating the data, not
+by assigning a probability to the hypothesis itself.
 
 \begin{definition} Let $\delta:\mathbb{R}^n\to \{H_1,\ldots,H_k\}$ be a
-    criterion. We say that $\delta$ made an error of the $i$-th kind on the
-    observation $x=(x_1,\ldots,x_n)$ if the hypothesis $H_i$ is true but
-    $\delta(x_1,\ldots,x_n)\neq H_i$. The probability of the error of the $i$-th
-    kind is defined by
+    criterion. If the true sample law $P$ belongs to $H_i$, then the
+    probability of an error of the $i$-th kind is
     $$
-        \alpha_i(\delta)=\mathbb{P}(\delta(X_1,\ldots,X_n)\neq H_i | H_i)
+        \alpha_i(\delta;P)=\mathbb{P}_P(\delta(\mathscr{X})\neq H_i).
     $$
+    For a composite hypothesis this probability may vary with $P$.
 \end{definition}
 
 \begin{example} Let $\mathscr{X}$ be a sample of size $2n$ from Bernoulli random
@@ -1372,48 +1333,35 @@ definition.
             H_2 & \mbox{ otherwise }
         \end{cases}
     $$
-    where $\overline{x}=\frac{1}{2n}\sum_{i=1}^{2n} x_i$. Intuitively this
-    criterion rarely chooses the null hypothesis and often makes the error of
-    the first kind. We shall compute exact values for the errors of the first
-    and second kind. For the beginning note that $\mathbb{P}(\overline{x}\neq
-        0.5)=1$, so
+    where $\overline{x}=\frac{1}{2n}\sum_{i=1}^{2n}x_i$ and $n\geq 1$.
+    Under parameter $p$, the sum $S=\sum_{i=1}^{2n}X_i$ has the binomial
+    distribution with parameters $2n$ and $p$. Since
+    $\overline{X}=0.5$ is the event $S=n$, the error probabilities are
     $$
-        \alpha_1(\delta)
-        =\mathbb{P}(\delta(x)\neq H_1|H_1)
-        =\frac{\mathbb{P}(\delta(x)\neq H_1 \cap H_1)}{\mathbb{P}(H_1)}
-        =\frac{\mathbb{P}(\overline{x}\neq 0.5 \cap H_1)}{\mathbb{P}(H_1)}
-        =\frac{\mathbb{P}(H_1)}{\mathbb{P}(H_1)}
-        =1
+        \alpha(\delta)=1-\binom{2n}{n}2^{-2n},\qquad
+        \beta(\delta;p)=\binom{2n}{n}p^n{(1-p)}^n\quad (p>0.5).
     $$
-    $$
-        \alpha_2(\delta)
-        =\mathbb{P}(\delta(x)\neq H_2|H_2)
-        =\frac{\mathbb{P}(\delta(x)\neq H_2 \cap H_2)}{\mathbb{P}(H_2)}
-        =\frac{\mathbb{P}(\overline{x}= 0.5 \cap H_2)}{\mathbb{P}(H_2)}
-        =\frac{0}{\mathbb{P}(H_2)}
-        =0
-    $$
-    Our criterion almost always makes the error of the first kind and never
-    makes the error of the second kind.
+    For example, with four tosses ($n=2$) the first probability is $5/8$.
+    The second is positive for $0.5<p<1$. As $n$ increases, the first
+    probability tends to $1$, so this is a poor test.
 
-    Clearly the problem with this criterion is that it requires exact equality
-    for the average rate of heads in Bernoulli trials. The better criterion
-    would check that $\overline{x}$ falls into some neighbourhood of 0.5. In
-    this case the probability of the error of the first kind would fall
-    dramatically but there would be a room for the errors of the second kind.
+    Since the alternative is one-sided, a better rule rejects $H_1$ only
+    when $S$ is large. For a prescribed level $\alpha$, choose an integer
+    cutoff $c$ with $\mathbb{P}_{1/2}(S\geq c)\leq\alpha$. The upper-tail
+    probability can be computed exactly from the binomial distribution.
 \end{example}
 
-\begin{remark} In practice we usually consider criteria $\delta$ with two
-    hypotheses. In this case we denote $\alpha_1(\delta)$ as $\alpha(\delta)$
-    and $\alpha_2(\delta)$ as $\beta(\delta)$. If the criterion in question is
-    clear from the context, we denote probabilities of the errors as $\alpha$
-    and $\beta$. Even more, the quantity $1-\beta$ is called the power of the
-    criterion $\delta$.
+\begin{remark} In a two-hypothesis test, a Type I error is rejecting
+    $H_1$ when it is true. Its probability is bounded by the significance
+    level $\alpha$ if the bound holds for every law in $H_1$. Under a
+    particular alternative law $P$, a Type II error is failing to reject
+    $H_1$. Its probability is $\beta(P)$, and the power at $P$ is
+    $1-\beta(P)$.
 \end{remark}
 
-Errors of the first and second kind are somewhat opposite to each other. If you
-minimize $\alpha$, the $\beta$ grows bigger and if you try to make $\beta$
-smaller you get larger $\alpha$.
+For a fixed sample size, enlarging the rejection region increases or leaves
+unchanged the Type I error probability and decreases or leaves unchanged the
+Type II error probability. The next example illustrates this tradeoff.
 
 \begin{example} Let $\mathscr{X}$ be a sample of size $1$ from a normal random
     variable $X$. We have two simple hypotheses regarding distribution of $X$:
@@ -1430,104 +1378,83 @@ smaller you get larger $\alpha$.
             H_2 & \mbox{ if } x_1> b
         \end{cases}
     $$
-    Note, that this criterion depends on parameter $b$. By definition we have
+    The rule depends on the threshold $b$. Writing $\Phi$ for the standard
+    normal distribution function, we have
     $$
-        \alpha=\mathbb{P}(\delta(x_1)\neq H_1|H_1)=\mathbb{P}(x_1>b|H_1)
-        \quad\quad
-        \beta=\mathbb{P}(\delta(x_1)\neq H_2|H_2)=\mathbb{P}(x_1\leq b|H_2)
+        \alpha=\mathbb{P}_{H_1}(X_1>b)=1-\Phi(b),\qquad
+        \beta=\mathbb{P}_{H_2}(X_1\leq b)=\Phi(b-1).
     $$
-    As $b$ grows bigger we get smaller values of $\alpha$ and larger values
-    $\beta$ and vice versa.
+    As $b$ increases, $\alpha$ decreases and $\beta$ increases.
 \end{example}
 
 
 \subsection{Statistical tests}
 
-From now on we shall build criteria for some specific but practically important
-problems. Suppose we have a sample $\mathscr{X}$ from a random variable $X$.  We
-consider only two hypotheses $H_1$ and $H_2=\{H_1\mbox{ is not true }\}$. For
-these to hypotheses we shall build criteria of the form
-$$
-    \delta(x)=
-    \begin{cases}
-        H_1 & \mbox{ if }\quad |\rho(x)|\leq C \\
-        H_2 & \mbox{ if }\quad |\rho(x)|> C
-    \end{cases}
-$$
-Our goal is to invent a function $\rho$ such that the criterion $\delta$
-`mostly' gives correct answers. By `mostly' we mean that we do not expect to 
-make more than a specified percent (say $\alpha$) of errors of the first kind. 
-To tweak the error rate of our criterion we need to choose $C$ such 
-that $\alpha(\delta)\leq \alpha$.
+A test statistic summarizes the data in a form that can be compared with
+its distribution under the null hypothesis. The direction of that comparison
+depends on the alternative: a test can reject for large values, small values,
+or values in either tail.
 
-\begin{definition} Let $\mathscr{X}$ be a sample of size $n$ from $X$. Consider
-    two hypotheses $H_1$ and $H_2=\{H_1\mbox{ is not true }\}$. Let
-    $\rho(\mathscr{X})$ be a statistic (called test statistic) such that
-    \begin{itemize}
-        \item if $H_1$ is true, then cumulative density function of
-              $\rho(\mathscr{X})$ pointwise converges to cumulative density
-              function of some continuous random variable $\eta$
-              $$
-                  F_{\rho(\mathscr{X})}(t)\underset{n\to\infty}{\to}F_{\eta}(t)
-                  \quad\mbox{ for all }\quad t\in\mathbb{R}
-              $$
-        \item if $H_1$ is not true, then
-              $$
-                  \mathbb{P}(|\rho(\mathscr{X})|>\epsilon)
-                  \underset{n\to\infty}{\to} 1
-                  \quad\mbox{ for all }\quad \epsilon>0.
-              $$
-    \end{itemize}
-    Then a statistical test is a criterion of the form
+\begin{definition} Let $\rho(\mathscr{X})$ be a statistic and let $R$ be a
+    measurable set of values of $\rho$, called the rejection region. The
+    associated test rejects $H_1$ if $\rho(\mathscr{X})\in R$. It has level
+    $\alpha$ if
     $$
-        \delta(x)=
-        \begin{cases}
-            H_1 & \mbox{ if }\quad |\rho(x)|\leq C \\
-            H_2 & \mbox{ if }\quad |\rho(x)|> C
-        \end{cases}
+        \sup_{P\in H_1}\mathbb{P}_P(\rho(\mathscr{X})\in R)\leq\alpha.
     $$
-    where $C>0$.
 \end{definition}
 
-\begin{remark} One needs to clarify the requirements for the test statistic 
-    in the previous definition. The first requirement says that if $H_1$ holds 
-    true, then $\rho(\mathscr{X})$ attains the same values as $\eta$. 
-    If $H_2$ holds true, then for $n$ big enough $\rho(\mathscr{X})$ will 
-    attain big values.
+\begin{remark} When the null distribution is known exactly, critical values
+    can be chosen from that distribution. When only a limiting null law is
+    used, the calibration is generally approximate at finite sample sizes.
+    A test is consistent against a fixed alternative if its rejection
+    probability tends to $1$ under that alternative. Consistency is a
+    property of a test, not part of its definition.
 \end{remark}
 
-In the very definition of the criterion in statistical tests we assume that test
-statistic has distribution close to some distribution which does not depend on a
-sample being studied. Now we shall discuss typical distributions encountered in
-statistical tests.
+For an upper-tail test with a fully specified null distribution, the
+$p$-value for an observed statistic $r$ is $\mathbb{P}_{H_1}(\rho\geq r)$.
+For example, in ten fair-coin tosses the one-sided $p$-value for observing
+nine heads is $(\binom{10}{9}+\binom{10}{10})/2^{10}=11/1024$.
+It is a probability computed under the null, not the probability that
+the null hypothesis is true.
 
-\begin{definition} Let $X_1,\ldots,X_n\sim Norm(0, 1)$. Consider random variable
-    $X=X_1^2+\ldots+X_n^2$.  % chktex 11
+The following reference distributions occur in the tests below. For critical
+values and assumptions, see the \href{https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm}{\emph{NIST/SEMATECH e-Handbook}}.
+
+\begin{definition} Let $X_1,\ldots,X_n$ be independent standard normal random
+    variables, and put $X=X_1^2+\cdots+X_n^2$.
     Its distribution is called the $\chi^2$ distribution
     with $n$ degrees of freedom. Notation: $X\sim Chi(n)$.
 \end{definition}
 
-\begin{definition} Let $X_1\sim Norm(0, 1)$ and $X_2\sim Chi(n)$. Consider
-    random variable $X=\frac{X_1}{\sqrt{X_2/n}}$. Its distribution is called the
-    student distribution with $n$ degrees of freedom. Notation: $X\sim St(n)$.
+\begin{definition} Let $X_1\sim Norm(0,1)$ and $X_2\sim Chi(n)$ be
+    independent. The random variable $X=X_1/\sqrt{X_2/n}$ has Student's
+    $t$ distribution with $n$ degrees of freedom. Notation: $X\sim St(n)$.
 \end{definition}
 
-\begin{definition} Let $X_1\sim Chi(k)$ and $X_2\sim Chi(n)$. Consider random
-    variable $X=\frac{X_1/k}{X_2/n}$. Its distribution is called the Fisher
-    distribution with parameters $k$ and $n$. Notation $X\sim F(k,n)$.
+\begin{definition} Let $X_1\sim Chi(k)$ and $X_2\sim Chi(n)$ be
+    independent. The random variable $X=(X_1/k)/(X_2/n)$ has the $F$
+    distribution with degrees of freedom $k$ and $n$. Notation: $X\sim F(k,n)$.
 \end{definition}
 
 \begin{definition} We say that a random variable $X$ has Kolmogorov's
     distribution if its cumulative distribution function is
     $$
-        F_X(t)=\sum_{k=-\infty}^{+\infty} {(-1)}^k e^{-2k^2t^2}.
+        F_X(t)=
+        \begin{cases}
+            0, & t\leq 0,\\
+            \displaystyle\sum_{k=-\infty}^{+\infty} {(-1)}^k e^{-2k^2t^2},
+                & t>0.
+        \end{cases}
     $$
-    Notation $X\sim Kolm$
+    Notation: $X\sim Kolm$.
 \end{definition}
 
-Now we shall list a few constructions that lead to these distributions
+Here are a few constructions that lead to the distributions above.
 
-\begin{remark} Let $\mathscr{X}=(X_1,\ldots, X_n)\sim Norm(\mu,\sigma^2)$. Then
+\begin{remark} Let $\mathscr{X}=(X_1,\ldots,X_n)$ be an i.i.d.\ sample
+    from $Norm(\mu,\sigma^2)$, with $\sigma>0$ and $n\geq 2$. Then
     \begin{itemize}
         \item $\sqrt{n}\frac{m(\mathscr{X})-\mu}{\sigma}\sim Norm(0,1)$;
         \item $\frac{(n-1)s^2(\mathscr{X})}{\sigma^2}\sim Chi(n-1)$;
@@ -1538,27 +1465,30 @@ Now we shall list a few constructions that lead to these distributions
 Now we shall discuss statistical tests used in practice.
 
 \begin{remark}
-    Suppose we are given a statistical test. It must be used as follows:
-    \begin{itemize}
-        \item Choose a level of confidence $\alpha$ (i.e.\ probability of errors
-              of the first kind);
-        \item Find $C$ such that $\mathbb{P}(|\eta|\geq C)=\alpha$;
-        \item Given observations $x$ compute $\rho(x)$;
-        \item If $|\rho(x)|>C$ we reject $H_1$, otherwise reject $H_2$.
-    \end{itemize}
+    For a continuous null distribution with distribution function $G$, let
+    $q_u$ denote its $u$-quantile. For an upper-tail test at level $\alpha$,
+    reject when $\rho>q_{1-\alpha}$. For a lower-tail test, reject when
+    $\rho<q_{\alpha}$. An equal-tailed two-sided test rejects when
+    $\rho<q_{\alpha/2}$ or $\rho>q_{1-\alpha/2}$. These rules are exact
+    when $G$ is the exact null law. For discrete statistics, choose the
+    rejection region directly to keep its null probability at most $\alpha$.
 \end{remark}
 
-\begin{example} \textbf{(Kolmogorov's test)} This criterion tests if a given
-    sample $\mathscr{X}$ of size $n$ was sampled from a continuous random
-    variable $X$ with cumulative distribution function $F_X$.
+\begin{example} \textbf{(One-sample Kolmogorov-Smirnov test)} Let $F_X$ be
+    a fully specified continuous cumulative distribution function. The
+    observations in $\mathscr{X}$ are assumed to be i.i.d.
     \begin{itemize}
         \item hypotheses:
-              $$H_1=\{\mathscr{X}\sim X\},\quad\quad H_2=\{H_1\mbox{ is not
-                      true}\}$$
+              $$H_1=\{\mbox{the sample has distribution function }F_X\},
+                  \quad\quad H_2=\{\mbox{otherwise}\}$$
         \item test statistic:
               $$\rho(\mathscr{X})
                   =\sqrt{n}\sup_{t\in\mathbb{R}}|F_{\mathscr{X}}(t)-F_X(t)|$$
-        \item distribution of the test statistic if $H_1$ is true: $\eta\sim Kolm$
+        \item calibration under $H_1$: $\rho(\mathscr{X})$ converges in
+              distribution to $Kolm$. Reject for large values. Exact
+              finite-sample calibration is also available for continuous
+              $F_X$. Estimating $F_X$'s parameters from the same data
+              generally changes the null law.
     \end{itemize}
 \end{example}
 
@@ -1571,8 +1501,8 @@ Now we shall discuss statistical tests used in practice.
               $$H_1=\{\mu=\mu_0\},\quad\quad H_2=\{H_1\mbox{ is not true }\}$$
         \item test statistic:
               $$\rho(\mathscr{X})=\sqrt{n}\frac{m(\mathscr{X})-\mu_0}{\sigma}$$
-        \item distribution of the test statistic if $H_1$ is true: $\eta\sim
-                  St(n-1)$
+        \item exact null distribution: $Norm(0,1)$. For the stated
+              two-sided alternative, reject in either tail.
     \end{itemize}
 \end{example}
 
@@ -1586,18 +1516,16 @@ Now we shall discuss statistical tests used in practice.
         \item test statistic:
               $$\rho(\mathscr{X})
                   =\sqrt{n}\frac{m(\mathscr{X})-\mu_0}{s(\mathscr{X})}$$
-        \item distribution of the test statistic if $H_1$ is true: $\eta\sim
-                  Norm(0,1)$
+        \item exact null distribution for $n\geq2$: $St(n-1)$. For the
+              stated two-sided alternative, reject in either tail.
     \end{itemize}
 \end{example}
 
-\begin{example} \textbf{(Pirson's test)} This criterion tests if a given sample
-    $\mathscr{X}$ of size $n$ was sampled from a continuous random variable $X$
-    satisfying certain restrictions on its distribution. Let $A_1,\ldots,A_k$ be
-    a sequence of disjoint segments whose union contains all possible values of
-    $X$. Let $p_1,\ldots,p_k$ be the expected probabilities that $X$ fall into
-    segments $A_1,\ldots,A_k$ respectively. Clearly $p_1,\ldots,p_k$ must sum up
-    to 1.
+\begin{example} \textbf{(Pearson's chi-square goodness-of-fit test)}
+    Let $A_1,\ldots,A_k$ be a fixed partition into categories of the
+    possible values of $X$, with $k\geq2$. Let $p_i>0$ be the specified probability for
+    category $A_i$, with $\sum_i p_i=1$. The sample is i.i.d.; the
+    procedure applies to both discrete and continuous distributions.
     \begin{itemize}
         \item hypotheses:
               $$H_1=\{\mathbb{P}(X_1\in A_i)=p_i\mbox{ for all }
@@ -1613,25 +1541,22 @@ Now we shall discuss statistical tests used in practice.
                   =\sum_{j=1}^n 1_{X_j\in A_i}
                   \quad\mbox{the number of }X_j\mbox{ that fall into }A_i
               $$
-        \item distribution of the test statistic if $H_1$ is true:
-              $\eta\sim Chi(k-1)$
+        \item asymptotic null distribution: $Chi(k-1)$ for fixed $k$
+              and fixed $p_i$. Reject for large values; the approximation
+              can be poor if expected counts $np_i$ are small.
     \end{itemize}
-    In practice we do not explicitly specify probabilities
-    $p_1,\ldots,p_k$, but compute them from distribution of some
-    random variable $X$ using formulae
-    $$
-        p_i=\mathbb{P}(X\in A_i)
-    $$
-    This approach gives rise to the false belief that Pirson's test check
-    that a sample $\mathscr{X}$ was sampled from random variable $X$.
-    This would be true if the number of segments $A_1,\ldots,A_k$ grew to
-    infinity while their sizes would uniformly approach zero.
+    The probabilities $p_i$ may be computed from a proposed law for $X$.
+    With fixed categories the statistic only compares their probabilities:
+    it cannot distinguish distributions giving the same category
+    probabilities. Fitting parameters from the data requires a calibration
+    appropriate to the fitting method; the $k-1$ degrees of freedom above
+    are for the case of fully specified probabilities.
 \end{example}
 
-\begin{example} \textbf{(Two-sample Kolmogorov's test)} This criterion tests
-    if a given a sample $\mathscr{X}$ of size $n$ from a random variable $X$
-    and a sample $\mathscr{Y}$ of size $m$ from a random variable $Y$
-    have the same distribution.
+\begin{example} \textbf{(Two-sample Kolmogorov-Smirnov test)} Let
+    $\mathscr{X}$ and $\mathscr{Y}$ be independent i.i.d.\ samples of sizes
+    $n$ and $m$ from populations with continuous distribution functions
+    $F_X$ and $F_Y$, respectively.
     \begin{itemize}
         \item hypotheses:
               $$
@@ -1643,15 +1568,17 @@ Now we shall discuss statistical tests used in practice.
                   =\sqrt{\frac{mn}{m+n}}
                   \sup_{t\in\mathbb{R}}|F_{\mathscr{X}}(t)-F_{\mathscr{Y}}(t)|
               $$
-        \item distribution of the test statistic if $H_1$ is true: $\eta\sim Kolm$
+        \item asymptotic null distribution as both $n,m\to\infty$: $Kolm$.
+              Reject for large values. Exact finite-sample calibration is
+              also available under a continuous common null distribution.
     \end{itemize}
 \end{example}
 
-\begin{example} \textbf{(Two-sample Fisher's test)} This criterion tests if a
-    given sample $\mathscr{X}$ of size $n$ from a normal random variable
-    $X\sim Norm(\mu_X,\sigma_X^2)$ and a sample $\mathscr{Y}$ of size $m$ from
-    a normal random variable $Y\sim Norm(\mu_Y,\sigma_Y^2)$ have 
-    the same standard deviation.
+\begin{example} \textbf{(Two-sample $F$ test for variances)} Let
+    $\mathscr{X}$ and $\mathscr{Y}$ be independent i.i.d.\ samples of sizes
+    $n,m\geq2$ from $Norm(\mu_X,\sigma_X^2)$ and $Norm(\mu_Y,\sigma_Y^2)$,
+    respectively, with positive variances. We test equality of variances
+    (equivalently, of standard deviations).
     \begin{itemize}
         \item hypotheses:
               $$
@@ -1663,15 +1590,16 @@ Now we shall discuss statistical tests used in practice.
                   \rho(\mathscr{X},\mathscr{Y})
                   =\frac{s^2(\mathscr{X})}{s^2(\mathscr{Y})}
               $$
-        \item distribution of the test statistic if $H_1$ is true:
-              $\eta\sim F(n-1,m-1)$
+        \item exact null distribution: $F(n-1,m-1)$. For the two-sided
+              alternative, use both tails of this $F$ law, not a threshold
+              on $|\rho|$.
     \end{itemize}
 \end{example}
 
-\begin{example} \textbf{(Two-sample Student's test)} This criterion tests if a
-    given sample $\mathscr{X}$ of size $n$ from a normal random variable 
-    $X\sim Norm(\mu_X,\sigma^2)$ and a sample $\mathscr{Y}$ of size $m$ from a 
-    normal random variable $Y\sim Norm(\mu_Y,\sigma^2)$ have the same mean.
+\begin{example} \textbf{(Pooled two-sample Student's $t$ test)} Let
+    $\mathscr{X}$ and $\mathscr{Y}$ be independent i.i.d.\ samples of sizes
+    $n,m\geq2$ from $Norm(\mu_X,\sigma^2)$ and $Norm(\mu_Y,\sigma^2)$
+    with a common, unknown variance $\sigma^2>0$. We test equality of means.
     \begin{itemize}
         \item hypotheses:
               $$
@@ -1684,23 +1612,22 @@ Now we shall discuss statistical tests used in practice.
                       -m(\mathscr{Y})}{\sqrt{(n-1)s^2(\mathscr{X})
                           +(m-1)s^2(\mathscr{Y})}}
               $$
-        \item distribution of the test statistic if $H_1$ is true:
-              $\eta\sim St(n-1,m-1)$
+        \item exact null distribution: $St(n+m-2)$. Reject in either
+              tail. This pooled formula assumes equal population variances.
     \end{itemize}
 \end{example}
 
-\begin{example} \textbf{(Pirson's test)} This criterion tests if a given sample
-    $\mathscr{X}$ of size $n$ of a random variable $X$ and a sample
-    $\mathscr{Y}$ of size $n$ from a random variable $Y$ has the property that
-    $X$ and $Y$ are independent. Let $A_1,\ldots,A_k$ be a sequence of disjoint
-    segments whose union contains all possible values of $X$. Analogously, let
-    $B_1,\ldots,B_l$ be a sequence of disjoint segments whose union contains all
-    possible values of $Y$. Let $p_{i,j}$ be the expected probability that $X\in
-        A_i$ and $Y\in B_j$. Clearly all $p_{i,j}$ must sum up to 1.
+\begin{example} \textbf{(Pearson's chi-square test of independence)}
+    Use $n$ i.i.d.\ pairs $(X_s,Y_s)$. Partition the values of $X$
+    into $A_1,\ldots,A_k$ and the values of $Y$ into $B_1,\ldots,B_l$.
+    The null hypothesis is independence of the row and column categories.
+    Assume $k,l\geq2$ and all row and column probabilities are positive.
     \begin{itemize}
         \item hypotheses:
-              $$H_1=\{X\mbox{ and }Y\mbox{ are independent}\},\quad\quad
-                  H_2=\{H_1\mbox{ is not true }\}$$
+              $$H_1=\{\mathbb{P}(X\in A_i,Y\in B_j)
+                  =\mathbb{P}(X\in A_i)\mathbb{P}(Y\in B_j)
+                  \mbox{ for all }i,j\},\quad\quad
+                  H_2=\{\mbox{otherwise}\}$$
         \item test statistic:
               $$
                   \rho(\mathscr{X},\mathscr{Y})
@@ -1712,7 +1639,7 @@ Now we shall discuss statistical tests used in practice.
               $$
                   \nu_{i,j}=\sum_{s=1}^n 1_{X_s\in A_i}1_{Y_s\in B_j}
                   \quad \mbox{number of pairs }(X_s,Y_s)
-                  \mbox{ that fall into }(A_i,B_j)
+                   \mbox{ that fall into }A_i\times B_j
               $$
               $$
                   \nu_{i,*}=\sum_{j=1}^{l}\nu_{i,j}
@@ -1723,21 +1650,25 @@ Now we shall discuss statistical tests used in practice.
                   \quad \mbox{number of }Y_s\mbox{ that fall into }B_j
               $$
 
-        \item distribution of the test statistic if $H_1$ is true:
-              $\eta\sim Chi((k-1)\cdot(l-1))$
+        \item asymptotic null distribution for a fixed table:
+              $Chi((k-1)(l-1))$. Reject for large values. The expected
+              cell count is $\nu_{i,*}\nu_{*,j}/n$; small counts can make
+              the approximation poor. An empty observed margin gives a
+              zero denominator and cannot be used in the displayed formula.
     \end{itemize}
+    If $X$ and $Y$ are independent, their categories are independent as
+    well. The converse need not hold for a fixed coarsening.
 \end{example}
 
-\begin{example} \textbf{(Bartlett test)} This criterion tests if samples from
-    different normal random variables have the same variance. Let
-    $\mathscr{X}_1,\ldots,\mathscr{X}_k$ be samples of sizes $n_1,\ldots,n_k$
-    respectively. Suppose $\mathscr{X}_i\sim Norm(\mu_i,\sigma_i^2)$ and
-    $n_i>3$.
+\begin{example} \textbf{(Bartlett's test)} We test equality of variances
+    in $k\geq2$ independent groups. For each $i$, let $\mathscr{X}_i$ be
+    an i.i.d.\ sample of size $n_i>3$ from $Norm(\mu_i,\sigma_i^2)$
+    with $\sigma_i>0$.
     \begin{itemize}
         \item hypotheses:
               $$
                   H_1=\{\sigma_i=\sigma_j
-                  \mbox{ for all}i,j\in \{1,\ldots,k\} \},
+                  \mbox{ for all }i,j \in \{1, \ldots,k \} \},
                   \quad\quad H_2=\{H_1\mbox{ is not true}\}
               $$
         \item test statistic:
@@ -1758,22 +1689,22 @@ Now we shall discuss statistical tests used in practice.
                   s_p^2(\mathscr{X}_1,\ldots,\mathscr{X}_k)
                   =\frac{1}{N-k}\sum_{i=1}^k (n_i-1) s^2(\mathscr{X}_i)
               $$
-        \item distribution of the test statistic if $H_1$ is true: $\eta\sim
-                  Chi(k-1)$
+        \item approximate null distribution: $Chi(k-1)$. Reject for
+              large values. Bartlett's test is sensitive to departures
+              from normality.
     \end{itemize}
 \end{example}
 
-\begin{example} \textbf{(ANOVA test)} This criterion tests if samples from
-    different normal variables have the same mean. Let
-    $\mathscr{X}_1,\ldots,\mathscr{X}_k$ be samples of sizes $n_1,\ldots,n_k$
-    respectively. Suppose $\mathscr{X}_i\sim Norm(\mu_i,\sigma^2)$. Note: all
-    samples must be sampled from normal variables with \underline{equal}
-    variances.
+\begin{example} \textbf{(One-way ANOVA $F$ test)} Let $\mathscr{X}_1,
+    \ldots,\mathscr{X}_k$ be independent i.i.d.\ samples of sizes
+    $n_1,\ldots,n_k$ from $Norm(\mu_i,\sigma^2)$, with $k\geq2$,
+    $n_i\geq2$ and a common variance $\sigma^2>0$. We test equality of
+    population means.
     \begin{itemize}
         \item hypotheses:
               $$
                   H_1=\{\mu_i=\mu_j
-                  \mbox{ for all}i,j\in \{1,\ldots,k\} \},
+                  \mbox{ for all }i,j\in \{1,\ldots,k\} \},
                   \quad\quad H_2=\{H_1\mbox{ is not true}\}
               $$
         \item test statistic:
@@ -1795,15 +1726,16 @@ Now we shall discuss statistical tests used in practice.
                   s_i^2(\mathscr{X}_1,\ldots,\mathscr{X}_k)
                   =\frac{1}{k-1}\sum_{i=1}^k n_i{(m(\mathscr{X}_i)
                   -M(\mathscr{X}_1,\ldots,\mathscr{X}_k))}^2
-                  \quad \mbox{ inter sample variance}
+                  \quad \mbox{ between-group mean square}
               $$
               $$
                   s_p^2(\mathscr{X}_1,\ldots,\mathscr{X}_k)
                   =\frac{1}{N-k}\sum_{i=1}^k (n_i-1) s^2(\mathscr{X}_i)
                   \quad \mbox{pooled variance}
               $$
-        \item distribution of the test statistic if $H_1$ is true:
-              $\eta\sim F(k-1, n-k)$
+        \item exact null distribution: $F(k-1,N-k)$. Reject for large
+              values, since these indicate more variation between group
+              means than the pooled within-group variation would predict.
     \end{itemize}
 \end{example}
 \end{document}
